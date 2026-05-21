@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All projects by Hager Tamer — Fullstack Developer">
+  <title>All Projects | Abdelrahman Mohamed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="projects-page">
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particles" class="particles" aria-hidden="true"></canvas>
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+  </div>
+
+  <header class="header header--scrolled" id="header">
+    <nav class="nav container" aria-label="Projects navigation">
+      <a href="index.html" class="nav__logo page-transition" aria-label="Back to home">
+        <span class="nav__logo-text">AM</span>
+        <span class="nav__logo-dot"></span>
+      </a>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-moon theme-toggle__icon theme-toggle__icon--dark"></i>
+          <i class="fas fa-sun theme-toggle__icon theme-toggle__icon--light"></i>
+        </button>
+        <a href="index.html" class="btn btn--outline btn--sm ripple page-transition">
+          <i class="fas fa-arrow-left"></i> Back Home
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="projects-page__main">
+    <section class="projects-hero section">
+      <div class="container">
+        <div class="projects-hero__content reveal">
+          <a href="index.html" class="projects-hero__back page-transition">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+          </a>
+          <span class="section-tag">Full Portfolio</span>
+          <h1 class="section-title">All <span class="gradient-text">Projects</span></h1>
+          <p class="section-subtitle">Explore my complete collection of web and mobile applications</p>
+        </div>
+
+        <div class="projects-filter reveal" id="projectsFilter" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active ripple" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn ripple" data-filter="Frontend" role="tab">Frontend</button>
+          <button class="filter-btn ripple" data-filter="Backend" role="tab">Backend</button>
+          <button class="filter-btn ripple" data-filter="Fullstack" role="tab">Fullstack</button>
+          <button class="filter-btn ripple" data-filter="AI" role="tab">AI</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-all section">
+      <div class="container">
+        <div class="projects__grid projects__grid--all" id="projectsGrid">
+          <!-- Featured (also on homepage) -->
+          <article class="project-card glass-card reveal tilt-card" data-category="Fullstack">
+            <div class="project-card__image">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop" alt="E-Commerce Website" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="#" class="project-card__fab" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">E-Commerce Website</h3>
+              <p class="project-card__desc">Modern e-commerce platform with authentication and dashboard.</p>
+              <div class="project-card__tech"><span>React</span><span>Firebase</span><span>CSS</span></div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="#" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-category="Fullstack">
+            <div class="project-card__image">
+              <img src="assets/images/ladyGo.png" alt="Girl Driver" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/hajertamer/ladyGo.git" class="project-card__fab" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">LadyGo Girls Ride</h3>
+              <p class="project-card__desc">Ride booking web application for girls with secure authentication, OTP verification and booking management.</p>
+              <div class="project-card__tech">
+                <span>JavaScript</span><span>Node.js</span><span>HTML</span><span>Bootstrap</span><span>MongoDB</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="https://github.com/hajertamer/ladyGo.git" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-category="Backend">
+            <div class="project-card__image">
+              <img src="assets/images/Admin  School Management System.jpg" alt="School Management" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/hajertamer/School-management-django.git" class="project-card__fab" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">School Management</h3>
+              <p class="project-card__desc">A simple school management system built using Django and SQLite.</p>
+              <div class="project-card__tech">
+                <span>Dijango</span><span>Python</span><span>SQLite</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="https://github.com/hajertamer/School-management-django.git" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Additional Projects -->
+          <article class="project-card glass-card reveal tilt-card" data-category="web">
+            <div class="project-card__image">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop" alt="Restaurant Booking" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab"><i class="fas fa-external-link-alt"></i></a>
+                <a href="#" class="project-card__fab"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Restaurant Booking System</h3>
+              <p class="project-card__desc">Online reservation platform with table management and notifications.</p>
+              <div class="project-card__tech"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="#" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-category="AI">
+            <div class="project-card__image">
+              <img src="assets/images/Ai.jpg" alt="Diabetes prediction ai" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/hajertamer/diabetes-prediction-ai.git" class="project-card__fab"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Diabetes Prediction AI</h3>
+              <p class="project-card__desc">An AI and machine learning project for diabetes prediction and analysis.</p>
+              <div class="project-card__tech"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="https://github.com/hajertamer/diabetes-prediction-ai.git" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-category="Frontend">
+            <div class="project-card__image">
+              <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop" alt="Brand Identity Design" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab"><i class="fas fa-external-link-alt"></i></a>
+                <a href="#" class="project-card__fab"><i class="fab fa-behance"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Brand Identity Design</h3>
+              <p class="project-card__desc">Complete brand package including logo, guidelines, and marketing assets.</p>
+              <div class="project-card__tech"><span>Figma</span><span>Photoshop</span><span>Illustrator</span></div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">View Case</a>
+                <a href="#" class="btn btn--sm btn--outline ripple"><i class="fab fa-behance"></i> Behance</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-category="Frontend">
+            <div class="project-card__image">
+              <img src="assets/images/Omnifood.png" alt="Omnifood" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="https://hajertamer.github.io/Omnifood-Responsive-Website/" class="project-card__fab"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/hajertamer/Omnifood-Responsive-Website.git" class="project-card__fab"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Omnifood</h3>
+              <p class="project-card__desc">A responsive food delivery landing page as part of NTI Mean Stack training tasks.</p>
+              <div class="project-card__tech"><span>HTML</span><span>Bootstrap</span><span>CSS</span></div>
+              <div class="project-card__actions">
+                <a href="https://hajertamer.github.io/Omnifood-Responsive-Website/" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="https://github.com/hajertamer/Omnifood-Responsive-Website.git" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-category="Frontend">
+            <div class="project-card__image">
+              <img src="assets/images/music-player.png" alt="Music Player" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="https://hajertamer.github.io/music-player/" class="project-card__fab"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/hajertamer/music-player.git" class="project-card__fab"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Modern Music Player</h3>
+              <p class="project-card__desc">A modern and responsive Music Player UI.</p>
+              <div class="project-card__tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <div class="project-card__actions">
+                <a href="https://hajertamer.github.io/music-player/" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="https://github.com/hajertamer/music-player.git" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-empty hidden" id="projectsEmpty">
+          <i class="fas fa-folder-open"></i>
+          <p>No projects found in this category.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--mini">
+    <div class="footer__bottom container">
+      <p>&copy; 2026 Abdelrahman Mohamed. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top visible" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>

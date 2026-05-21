@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hager Tamer — Fullstack Developer. Premium portfolio showcasing web development projects.">
+  <meta name="keywords" content="Fullstack Developer, Web Development, Portfolio">
+  <meta name="author" content="Hager Tamer">
+  <title>Hager Tamer | Fullstack (MEAN Stack) Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__logo">HT</div>
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+      <div class="loader__text">Loading Experience</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <!-- Mouse Glow -->
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles" class="particles" aria-hidden="true"></canvas>
+
+  <!-- Animated Background -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+  </div>
+
+  <!-- Floating Shapes -->
+  <div class="floating-shapes" aria-hidden="true">
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+    <div class="shape shape--4"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#hero" class="nav__logo" aria-label="Home">
+        <span class="nav__logo-text">HT</span>
+        <span class="nav__logo-dot"></span>
+      </a>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#hero" class="nav__link active" data-section="hero">Home</a></li>
+        <li><a href="#about" class="nav__link" data-section="about">About</a></li>
+        <li><a href="#education" class="nav__link" data-section="education">Education</a></li>
+        <li><a href="#experience" class="nav__link" data-section="experience">Experience</a></li>
+        <li><a href="#skills" class="nav__link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav__link" data-section="projects">Projects</a></li>
+        <li><a href="#testimonials" class="nav__link" data-section="testimonials">Reviews</a></li>
+        <li><a href="#services" class="nav__link" data-section="services">Services</a></li>
+        <li><a href="#contact" class="nav__link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+          <i class="fas fa-moon theme-toggle__icon theme-toggle__icon--dark"></i>
+          <i class="fas fa-sun theme-toggle__icon theme-toggle__icon--light"></i>
+        </button>
+        <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section" id="hero">
+      <div class="container hero__container">
+        <div class="hero__content reveal">
+          <div class="hero__badge">
+            <span class="hero__badge-dot"></span>
+            Available for freelance
+          </div>
+          <h1 class="hero__name">
+            Hi, I'm <span class="gradient-text">Hager Tamer</span>
+          </h1>
+          <h2 class="hero__title">
+            <span id="typingText" aria-live="polite"></span><span class="typing-cursor">|</span>
+          </h2>
+          <p class="hero__bio" dir="rtl" lang="ar">
+            Experienced Full Stack Developer | Building modern, high-performance websites and web applications with clean UI/UX and scalable backend
+          </p>
+          <div class="hero__cta">
+            <a href="#" class="btn btn--primary ripple" download aria-label="Download CV">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+            <a href="#projects" class="btn btn--outline ripple">
+              <i class="fas fa-folder-open"></i> View Projects
+            </a>
+            <a href="#contact" class="btn btn--ghost ripple">
+              <i class="fas fa-envelope"></i> Contact Me
+            </a>
+          </div>
+          <div class="hero__social">
+            <a href="https://github.com/hajertamer" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="www.linkedin.com/in/hager-tamerr" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <!-- <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a> -->
+            <a href="hagartameerr@gmail.com" class="hero__social-link" aria-label="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" data-delay="200">
+          <div class="hero__image-wrapper" id="heroParallax">
+            <div class="hero__glow"></div>
+            <div class="hero__ring hero__ring--1"></div>
+            <div class="hero__ring hero__ring--2"></div>
+            <img
+              src="assets/images/mehh.PNG"
+              alt="Hager Tamer Fullstack Developer"
+              class="hero__image"
+              loading="eager"
+              width="400"
+              height="480"
+            >
+          </div>
+          <div class="hero__float-card hero__float-card--1">
+            <i class="fas fa-code"></i>
+            <span>1+ Years</span>
+          </div>
+          <div class="hero__float-card hero__float-card--2">
+            <i class="fas fa-rocket"></i>
+            <span>50+ Projects</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Crafting Digital <span class="gradient-text">Experiences</span></h2>
+          <p class="section-subtitle">Passionate developer with a vision for excellence</p>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__main glass-card reveal tilt-card">
+            <div class="about__icon"><i class="fas fa-user-astronaut"></i></div>
+            <h3>Who I Am</h3>
+            <p>I’m Hager Tamer, a passionate Full Stack MEAN Developer who enjoys turning ideas into real-world web applications. My journey in web development started with curiosity about how modern digital products are built, and quickly became a strong passion for creating clean, scalable, and user-friendly applications.<br>
+              I specialize in backend development using Node.js, Express.js, and MongoDB, with experience building RESTful APIs, authentication systems, and scalable server-side architectures. On the frontend side, I work with Angular, JavaScript, HTML, CSS, and Bootstrap to create responsive and interactive user experiences.</p>
+          </div>
+
+          <div class="about__card glass-card reveal tilt-card" data-delay="100">
+            <div class="about__icon"><i class="fas fa-heart"></i></div>
+            <h3>My Passion</h3>
+            <p>I love turning complex problems into elegant, intuitive designs. Clean code, pixel-perfect UI, and smooth animations are what drive me every day.</p>
+          </div>
+
+          <div class="about__card glass-card reveal tilt-card" data-delay="200">
+            <div class="about__icon"><i class="fas fa-bullseye"></i></div>
+            <h3>My Goals</h3>
+            <p>To become a leading full-stack developer, contribute to innovative startups, and build products that positively impact millions of users worldwide.</p>
+          </div>
+
+          <div class="about__card glass-card reveal tilt-card" data-delay="300">
+            <div class="about__icon"><i class="fas fa-layer-group"></i></div>
+            <h3>Technologies</h3>
+            <p>React, Angular, JavaScript, Node.js, HTML, Firebase, and modern design tools — always learning and adopting the latest industry standards.</p>
+          </div>
+
+          <div class="about__card glass-card reveal tilt-card" data-delay="400">
+            <div class="about__icon"><i class="fas fa-binoculars"></i></div>
+            <h3>Career Vision</h3>
+            <p>Building a personal brand as a premium developer, mentoring juniors, and leading development teams on ambitious global projects.</p>
+          </div>
+
+          <div class="about__stats glass-card reveal" data-delay="500">
+            <div class="stat">
+              <span class="stat__number" data-target="50">0</span><span class="stat__suffix">+</span>
+              <span class="stat__label">Projects Done</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number" data-target="1">0</span><span class="stat__suffix">+</span>
+              <span class="stat__label">Years Experience</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number" data-target="30">0</span><span class="stat__suffix">+</span>
+              <span class="stat__label">Happy Clients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="education section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Education</span>
+          <h2 class="section-title">Academic <span class="gradient-text">Journey</span></h2>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-card">
+              <span class="timeline__year">2026 — Present</span>
+              <h3 class="timeline__title">Faculty of Computers Science</h3>
+              <p class="timeline__subtitle">Zagazig University</p>
+              <p class="timeline__desc">3rd-year student pursuing a degree in Computer Science with a GPA of 3.26. Focused on Software Engineering, Web Development, Databases, and modern development practices.</p>
+              <div class="timeline__tags">
+                <span class="tag">Backend Systems</span>
+                <span class="tag">Frontend</span>
+                <span class="tag">UI/UX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Experience</span>
+          <h2 class="section-title">Work <span class="gradient-text">History</span></h2>
+        </div>
+
+        <div class="timeline timeline--alt reveal">
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-card experience-card">
+              <span class="timeline__year">2026 — Present</span>
+              <h3 class="timeline__title">MEAN Stack Developer</h3>
+              <p class="timeline__subtitle">NTI Intern</p>
+              <ul class="timeline__list">
+                <li><i class="fas fa-check"></i> Building responsive, high-performance websites</li>
+                <li><i class="fas fa-check"></i> Integrated APIs and managed databases with MongoDB</li>
+                <li><i class="fas fa-check"></i> Dashboard development with real-time data visualization</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-card experience-card">
+              <span class="timeline__year">2026 — Present</span>
+              <h3 class="timeline__title">AI & ML Trainee</h3>
+              <p class="timeline__subtitle">G Camp</p>
+              <ul class="timeline__list">
+                <li><i class="fas fa-check"></i> Achieved 1st place in an AI competition</li>
+                <li><i class="fas fa-check"></i> Built a machine learning model to detect diabetes</li>
+                <li><i class="fas fa-check"></i> Applied basic AI/ML concepts using Python</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-card experience-card">
+              <span class="timeline__year">2025</span>
+              <h3 class="timeline__title">Frontend Developer</h3>
+              <p class="timeline__subtitle">Coursera</p>
+              <ul class="timeline__list">
+                <li><i class="fas fa-check"></i> Built responsive and interactive web interfaces</li>
+                <li><i class="fas fa-check"></i> Focused on clean design and user experience</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-card experience-card">
+              <span class="timeline__year">2025</span>
+              <h3 class="timeline__title">Backend Developer</h3>
+              <p class="timeline__subtitle">ITI Intern</p>
+              <ul class="timeline__list">
+                <li><i class="fas fa-check"></i> Developed RESTful APIs and handled database design and queries</li>
+                <li><i class="fas fa-check"></i> Implemented authentication and data validation logic</li>
+                <li><i class="fas fa-check"></i> Gained hands-on experience in server-side logic and database integration</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Skills & Tools</span>
+          <h2 class="section-title">Technical <span class="gradient-text">Expertise</span></h2>
+        </div>
+
+        <div class="skills__grid">
+          <!-- Frontend -->
+          <div class="skills__category glass-card reveal tilt-card">
+            <h3 class="skills__cat-title"><i class="fas fa-code"></i> Frontend</h3>
+            <div class="skill" data-percent="95">
+              <div class="skill__header"><span>HTML</span><span class="skill__percent">95%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="92">
+              <div class="skill__header"><span>CSS</span><span class="skill__percent">92%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="88">
+              <div class="skill__header"><span>JavaScript</span><span class="skill__percent">88%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="88">
+              <div class="skill__header"><span>TypeScript</span><span class="skill__percent">88%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="85">
+              <div class="skill__header"><span>React</span><span class="skill__percent">85%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="skills__category glass-card reveal tilt-card" data-delay="200">
+            <h3 class="skills__cat-title"><i class="fas fa-server"></i> Backend</h3>
+            <div class="skill" data-percent="93">
+              <div class="skill__header"><span>Python</span><span class="skill__percent">93%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="85">
+              <div class="skill__header"><span>Node.js</span><span class="skill__percent">85%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="80">
+              <div class="skill__header"><span>Django</span><span class="skill__percent">75%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="80">
+              <div class="skill__header"><span>MongoDB</span><span class="skill__percent">90%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="80">
+              <div class="skill__header"><span>MySQL</span><span class="skill__percent">90%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Design -->
+          <div class="skills__category glass-card reveal tilt-card" data-delay="300">
+            <h3 class="skills__cat-title"><i class="fas fa-palette"></i> Design</h3>
+            <div class="skill" data-percent="85">
+              <div class="skill__header"><span>Figma</span><span class="skill__percent">85%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+            <div class="skill" data-percent="70">
+              <div class="skill__header"><span>Photoshop</span><span class="skill__percent">70%</span></div>
+              <div class="skill__bar"><div class="skill__fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Tech Icons -->
+        <div class="tech-icons reveal" aria-hidden="true">
+          <i class="fab fa-html5 tech-icon" style="--i:0"></i>
+          <i class="fab fa-css3-alt tech-icon" style="--i:1"></i>
+          <i class="fab fa-js tech-icon" style="--i:2"></i>
+          <i class="fab fa-react tech-icon" style="--i:3"></i>
+          <i class="fab fa-figma tech-icon" style="--i:5"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Portfolio</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">A selection of my best work</p>
+        </div>
+
+        <div class="projects__grid">
+          <article class="project-card glass-card reveal tilt-card" data-category="Fullstack">
+            <div class="project-card__image">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop" alt="E-Commerce Website" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="#" class="project-card__fab" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">E-Commerce Website</h3>
+              <p class="project-card__desc">Modern e-commerce platform with authentication and dashboard.</p>
+              <div class="project-card__tech">
+                <span>Angular</span><span>MongoDB</span><span>Node.js</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="#" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-delay="150" data-category="Fullstack">
+            <div class="project-card__image">
+              <img src="assets/images/ladyGo.png" alt="Girl Driver" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/hajertamer/ladyGo.git" class="project-card__fab" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">LadyGo Girls Ride</h3>
+              <p class="project-card__desc">Ride booking web application for girls with secure authentication, OTP verification and booking management.</p>
+              <div class="project-card__tech">
+                <span>JavaScript</span><span>Node.js</span><span>HTML</span><span>Bootstrap</span><span>MongoDB</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="https://github.com/hajertamer/ladyGo.git" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal tilt-card" data-delay="300" data-category="Backend">
+            <div class="project-card__image">
+              <img src="assets/images/Admin  School Management System.jpg" alt="School Management" loading="lazy" width="600" height="400">
+              <div class="project-card__overlay">
+                <a href="#" class="project-card__fab" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/hajertamer/School-management-django.git" class="project-card__fab" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">School Management</h3>
+              <p class="project-card__desc">A simple school management system built using Django and SQLite.</p>
+              <div class="project-card__tech">
+                <span>Dijango</span><span>Python</span><span>SQLite</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--sm btn--primary ripple">Live Demo</a>
+                <a href="https://github.com/hajertamer/School-management-django.git" class="btn btn--sm btn--outline ripple"><i class="fab fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects__more reveal">
+          <a href="projects.html" class="btn btn--glow btn--lg ripple " id="showMoreProjects">
+            <span>Show More Projects</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Testimonials</span>
+          <h2 class="section-title">Client <span class="gradient-text">Reviews</span></h2>
+        </div>
+
+        <div class="testimonials__slider reveal">
+          <div class="testimonials__track" id="testimonialTrack">
+            <div class="testimonial glass-card">
+              <div class="testimonial__stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial__text" dir="rtl" lang="ar">"شغل احترافي جدًا وسريع والتعامل ممتاز."</p>
+              <div class="testimonial__author">
+                <img src="assets/images/Avatar-men.jpg" alt="Ahmed Hassan" loading="lazy" width="56" height="56">
+                <div>
+                  <strong>Ahmed Hassan</strong>
+                  <span>CEO, TechStart</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial glass-card">
+              <div class="testimonial__stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial__text" dir="rtl" lang="ar">"تسليم المشروع كان في الموعد والجودة فاقت التوقعات."</p>
+              <div class="testimonial__author">
+                <img src="assets/images/Avatar-women.jpg" alt="Sara Mohamed" loading="lazy" width="56" height="56">
+                <div>
+                  <strong>Sara Mohamed</strong>
+                  <span>Product Manager</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial glass-card">
+              <div class="testimonial__stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+              </div>
+              <p class="testimonial__text" dir="rtl" lang="ar">"مطور متميز ويفهم احتياجات العميل بشكل ممتاز."</p>
+              <div class="testimonial__author">
+                <img src="assets/images/Avatar-men.jpg" alt="Omar Ali" loading="lazy" width="56" height="56">
+                <div>
+                  <strong>Omar Ali</strong>
+                  <span>Founder, Medov</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonials__dots" id="testimonialDots" role="tablist" aria-label="Testimonial navigation"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Services</span>
+          <h2 class="section-title">What I <span class="gradient-text">Offer</span></h2>
+        </div>
+
+        <div class="services__grid">
+          <div class="service-card glass-card reveal tilt-card">
+            <div class="service-card__icon"><i class="fas fa-laptop-code"></i></div>
+            <h3>Web Development</h3>
+            <p>Responsive, fast, and SEO-optimized websites built with modern technologies and best practices.</p>
+            <div class="service-card__glow"></div>
+          </div>
+
+          <div class="service-card glass-card reveal tilt-card" data-delay="200">
+            <div class="service-card__icon"><i class="fas fa-paint-brush"></i></div>
+            <h3>UI/UX Design</h3>
+            <p>User-centered design with wireframes, prototypes, and pixel-perfect interfaces in Figma.</p>
+            <div class="service-card__glow"></div>
+          </div>
+
+          <div class="service-card glass-card reveal tilt-card" data-delay="100">
+            <div class="service-card__icon"><i class="fas fa-code"></i></div>
+            <h3>Clean Code & Maintenance</h3>
+            <p>Easy to update, scale, or handover.No messy code.</p>
+            <div class="service-card__glow"></div>
+          </div>
+
+          <div class="service-card glass-card reveal tilt-card" data-delay="300">
+            <div class="service-card__icon"><i class="fas fa-search"></i></div>
+            <h3>SEO Optimization</h3>
+            <p>Technical SEO, performance optimization, and content strategy to boost your online visibility.</p>
+            <div class="service-card__glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Contact</span>
+          <h2 class="section-title">Let's Work <span class="gradient-text">Together</span></h2>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <div class="contact__item glass-card">
+              <div class="contact__icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4>Email</h4>
+                <a href="hagartameerr@gmail.com">hagartameerr@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact__item glass-card">
+              <div class="contact__icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:+201234567890">+20 122 705 8352</a>
+              </div>
+            </div>
+            <div class="contact__item glass-card">
+              <div class="contact__icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <h4>Location</h4>
+                <p>Zagazig, Egypt</p>
+              </div>
+            </div>
+            <div class="contact__social">
+              <a href="https://github.com/hajertamer" class="contact__social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="www.linkedin.com/in/hager-tamerr" class="contact__social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <!-- <a href="#" class="contact__social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a> -->
+            </div>
+          </div>
+
+          <form class="contact__form glass-card reveal" id="contactForm" data-delay="150" novalidate>
+            <div class="form-group">
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder=" ">
+              <label for="name">Your Name</label>
+              <span class="form-line"></span>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder=" ">
+              <label for="email">Your Email</label>
+              <span class="form-line"></span>
+            </div>
+            <div class="form-group">
+              <input type="text" id="subject" name="subject" required placeholder=" ">
+              <label for="subject">Subject</label>
+              <span class="form-line"></span>
+            </div>
+            <div class="form-group form-group--textarea">
+              <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+              <label for="message">Your Message</label>
+              <span class="form-line"></span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full ripple">
+              <span>Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__brand">
+        <a href="#hero" class="footer__logo">HA</a>
+        <p>Building premium digital experiences.</p>
+      </div>
+
+      <nav class="footer__links" aria-label="Footer navigation">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__social">
+        <h4>Follow Me</h4>
+        <div class="footer__social-icons">
+          <a href="https://github.com/hajertamer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="www.linkedin.com/in/hager-tamerr" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom container">
+      <p>&copy; 2026 Hager Tamer. All rights reserved.</p>
+      <p>Crafted with <i class="fas fa-heart"></i> and passion</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
